@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengayaan Ekonomi X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: menantang tapi hangat, untuk siswa yang siap berpikir lebih dalam
+   IDEA: berkas kasus seorang analis pasar: lembar kasus, data, lalu laporan analisis
+   PICTURE: ilustrasi kaca pembesar di atas grafik pasar; kartu kasus dengan tabel data
+   COLOUR and TYPE: navy dominan, kuning aksen (satu seri dengan web remedial); Plus Jakarta Sans
+   LAYOUT: satu kolom 820px, pengatur waktu menempel di atas; dashboard guru 1100px */
+:root{color-scheme:light dark;
+--navy:#12234f;--navy2:light-dark(#0b1838,#2c4590);--stall:light-dark(#12234f,#2c4590);--yellow:#f6c21c;
+--bg:light-dark(#f4f6fb,#0a1330);--card:light-dark(#ffffff,#13214a);--ink:light-dark(#12234f,#eef1fa);
+--muted:light-dark(#4f5b7a,#aab3cf);--line:light-dark(#d9dfec,#283a6e);
+--blue:light-dark(#12234f,#f6c21c);--blue-ink:light-dark(#ffffff,#12234f);--sky:light-dark(#e8edf8,#1b2d60);
+--soft:light-dark(#fff5d1,#2a2c3a);--ok:light-dark(#137a4b,#5fd39a);--okbg:light-dark(#e3f6ec,#123326);
+--bad:light-dark(#b4232c,#ff7f86);--badbg:light-dark(#fde8e9,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top b{font-weight:800;font-size:17px}.top small{display:block;opacity:.85;font-size:13px}
+.top b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--yellow) 0 36px,var(--navy2) 36px 72px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;background:radial-gradient(circle at 18px 0,var(--yellow) 0 17px,transparent 18px) 0 0/72px 11px repeat-x,radial-gradient(circle at 54px 0,var(--navy2) 0 17px,transparent 18px) 0 0/72px 11px repeat-x}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(34px,5vw,52px) max(4vw,16px) 64px}
+.wide{max-width:1100px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h1 mark{background:linear-gradient(transparent 60%,var(--yellow) 60%);color:inherit;padding:0 2px}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:800}
+h3{font-size:18px;margin:20px 0 6px;font-weight:700}
+p{margin:0 0 12px}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.hero svg{width:100%;height:auto;display:block}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.kelas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kelas input{position:absolute;opacity:0;pointer-events:none}
+.kelas label{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;background:var(--bg)}
+.kelas label:has(input:checked){background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.kelas label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:10px 20px;border-radius:12px;border:0;background:var(--blue);color:var(--blue-ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.top .ghost{color:var(--yellow);border-color:var(--yellow);min-height:40px;padding:6px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.err{color:var(--bad);font-weight:600;min-height:1.6em;margin-top:8px}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.box{background:var(--soft);border-left:5px solid var(--yellow);border-radius:14px;padding:14px 16px;margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--yellow);border-radius:14px;padding:14px}
+.steps b{display:block;font-size:26px;line-height:1.1}
+.timer{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(4vw,16px)}
+.timer strong{font-size:22px;font-variant-numeric:tabular-nums;color:var(--yellow)}
+.timer.habis{background:#8f1d24}.timer.habis strong{color:#fff}
+.kasus h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kasus .no{background:var(--yellow);color:var(--navy);border-radius:8px;padding:0 10px;font-weight:800}
+.fungsi{font-family:"Cambria Math","Times New Roman",serif;font-size:18px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+.q{margin-top:18px}.q label{display:block;font-weight:700;margin-bottom:6px}
+.hitung{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
+.note{font-size:14px;padding:10px 14px;border-radius:12px;background:var(--sky)}
+.note.bad{background:var(--badbg);color:var(--bad)}.note.ok{background:var(--okbg);color:var(--ok)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.mid{background:var(--soft);color:var(--ink)}
+.big{font-size:clamp(56px,12vw,84px);font-weight:800;line-height:1;color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:6px 14px;font-size:14px;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--yellow);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+details.siswa{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+details.siswa>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:56px}
+details.siswa>summary::-webkit-details-marker{display:none}
+details.siswa>summary::before{content:"▸";color:var(--muted)}details.siswa[open]>summary::before{content:"▾"}
+details.siswa>summary b{flex:1 1 160px}
+.isi{padding:0 18px 18px}
+.jaw{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px}
+.kunci{font-size:14px;color:var(--muted);border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:6px 0 14px}
+.rub{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:8px 12px;align-items:center;font-size:14px}
+.rub .h{font-weight:700;color:var(--muted);font-size:13px}
+.rub select{min-height:42px;padding:8px 10px}
+.nilai{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start;margin-top:14px}
+.hide{display:none!important}
+@media(max-width:640px){.hero{grid-template-columns:1fr;gap:8px}.hero svg{max-width:420px;margin:0 auto}.kelas{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.rub{grid-template-columns:minmax(0,1fr) 72px 72px}.nilai{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><b>Pengayaan Ekonomi Kelas X</b><small>SMA Alfa Centauri · Economic Case Challenge</small></div>
+  <button class="ghost" id="btnGuru" type="button">Dashboard Guru</button>
+</header>
+<div class="awning" aria-hidden="true"></div>
+<div class="timer hide" id="timer" role="timer" aria-live="off"><span id="timerTeks">Sisa waktu</span><strong id="sisa">20:00</strong></div>
+
+<!-- 1. IDENTITAS -->
+<main class="wrap" id="v-id">
+  <div class="hero">
+    <div>
+      <span class="tag">Pengayaan Pasca ASAS</span>
+      <h1 style="margin-top:12px">Saatnya jadi <mark>analis pasar</mark>.</h1>
+      <p class="muted">Nilai ASAS-mu sudah bagus, Masya Allah. Sekarang uji kemampuanmu membedah dua kasus ekonomi. Isi nama dan kelasmu dulu.</p>
+    </div>
+    <svg viewBox="0 0 360 250" role="img" aria-label="Ilustrasi kaca pembesar di atas grafik permintaan dan penawaran">
+      <ellipse cx="180" cy="236" rx="168" ry="9" fill="var(--line)"/>
+      <rect x="22" y="30" width="230" height="196" rx="14" fill="var(--card)" stroke="var(--stall)" stroke-width="3"/>
+      <rect x="22" y="30" width="230" height="30" rx="14" fill="var(--stall)"/><rect x="22" y="46" width="230" height="14" fill="var(--stall)"/>
+      <circle cx="42" cy="45" r="5" fill="#f6c21c"/><circle cx="58" cy="45" r="5" fill="#f6c21c" opacity=".6"/>
+      <path d="M50 80v124h180" fill="none" stroke="var(--muted)" stroke-width="2.5"/>
+      <path d="M66 96 Q140 150 214 196" fill="none" stroke="var(--stall)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M66 196 Q140 150 214 92" fill="none" stroke="#f6c21c" stroke-width="5" stroke-linecap="round"/>
+      <text x="188" y="94" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="14" fill="var(--ink)">S</text>
+      <text x="216" y="194" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="14" fill="var(--ink)">D</text>
+      <path d="M140 148v56M50 148h90" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="140" cy="148" r="7" fill="#f6c21c" stroke="var(--stall)" stroke-width="3"/>
+      <circle cx="262" cy="120" r="54" fill="var(--soft)" fill-opacity=".85" stroke="var(--stall)" stroke-width="10"/>
+      <path d="M300 160l44 46" stroke="var(--stall)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M232 132l18-18 14 12 22-26" fill="none" stroke="#f6c21c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(300 24)"><path d="M22 0l6.5 13.5 14.5 2-10.5 10 2.5 14.5L22 33l-13 7 2.5-14.5L1 15.5l14.5-2z" fill="#f6c21c" stroke="var(--stall)" stroke-width="2.5" stroke-linejoin="round"/></g>
+    </svg>
+  </div>
+  <form class="card" id="formId" novalidate>
+    <label class="f" for="nama">Nama lengkap</label>
+    <input type="text" id="nama" maxlength="60" autocomplete="name" placeholder="Tulis nama lengkapmu">
+    <span id="kelasLbl" style="display:block;font-weight:600;margin:16px 0 6px">Kelas</span>
+    <div class="kelas" id="kelasGrid" role="radiogroup" aria-labelledby="kelasLbl"></div>
+    <div class="err" id="errId" role="alert"></div>
+    <div class="row" style="margin-top:6px"><button type="submit" id="btnLanjut">Lanjut</button></div>
+  </form>
+</main>
+
+<!-- 2. PETUNJUK -->
+<main class="wrap hide" id="v-intro">
+  <h1 id="halo">Halo!</h1>
+  <div class="steps">
+    <div><b>20 menit</b>Waktu mulai berjalan saat kamu menekan tombol Mulai.</div>
+    <div><b>2 kasus</b>Setiap kasus berisi 3 pertanyaan analisis (a, b, c).</div>
+    <div><b>Uraian</b>Jawabanmu dinilai langsung oleh gurumu.</div>
+  </div>
+  <section class="card">
+    <h2>Yang akan dinilai</h2>
+    <div class="scroll"><table><thead><tr><th>Kriteria</th><th>Jawaban terbaik (skor 4)</th></tr></thead><tbody>
+      <tr><td><b>Ketepatan konsep dan hitungan</b></td><td>Semua konsep dan hitungan tepat</td></tr>
+      <tr><td><b>Penggunaan data kasus</b></td><td>Selalu merujuk data di kasus sebagai bukti</td></tr>
+      <tr><td><b>Kedalaman analisis</b></td><td>Sebab–akibat dan pihak yang terdampak dijelaskan lengkap dan logis</td></tr>
+    </tbody></table></div>
+    <div class="box">Tips: tulis langkah hitunganmu, kutip angka dari kasus, dan jelaskan <b>mengapa</b>, bukan hanya <b>apa</b>. Jawaban tersimpan otomatis di perangkatmu selama mengerjakan.</div>
+    <div class="row"><button type="button" id="mulai">Mulai mengerjakan</button><button type="button" class="ghost" id="gantiId">Ganti nama/kelas</button></div>
+  </section>
+</main>
+
+<!-- 3. KERJA -->
+<main class="wrap hide" id="v-kerja">
+  <div id="kasusWrap"></div>
+  <div class="err" id="errKirim" role="alert"></div>
+  <div class="card" id="konfirm" style="display:none">
+    <p style="font-weight:700">Yakin kirim sekarang? Setelah dikirim, jawaban tidak bisa diubah.</p>
+    <div class="row" style="margin-top:6px"><button type="button" id="yaKirim">Ya, kirim jawaban</button><button type="button" class="ghost" id="batalKirim">Periksa lagi</button></div>
+  </div>
+  <div class="row" id="rowKirim"><button type="button" id="kirim">Kirim jawaban</button></div>
+</main>
+
+<!-- 4. STATUS SISWA -->
+<main class="wrap hide" id="v-status"></main>
+
+<!-- 5. LOGIN GURU -->
+<main class="wrap hide" id="v-login">
+  <h1>Dashboard Guru</h1>
+  <form class="card" id="formLogin" novalidate>
+    <label class="f" for="pw">Kata sandi</label>
+    <input type="password" id="pw" autocomplete="current-password">
+    <div class="err" id="errPw" role="alert"></div>
+    <div class="row" style="margin-top:6px"><button type="submit">Masuk</button><button class="ghost" type="button" id="batalLogin">Batal</button></div>
+  </form>
+</main>
+
+<!-- 6. DASHBOARD -->
+<main class="wrap wide hide" id="v-guru">
+  <div class="row" style="justify-content:space-between;margin-top:0">
+    <h1 style="margin:0">Penilaian pengayaan</h1>
+    <div class="row" style="margin:0"><button class="ghost" type="button" id="muatUlang">Muat ulang</button><button class="ghost" type="button" id="keluar">Keluar</button></div>
+  </div>
+  <p class="muted" style="margin-top:8px">Buka nama siswa untuk membaca jawabannya. Pilih skor rubrik untuk mendapat saran nilai, lalu isi nilai akhir dan deskripsi. Siswa bisa melihat nilai dan deskripsi setelah Bapak/Ibu menyimpannya.</p>
+  <div class="chips" id="chipKelas" style="margin-top:14px"></div>
+  <div id="dashIsi"></div>
+</main>
+
+<script>
+{
+const KELAS = Array.from({length:12},(_,i)=>"X"+(i+1));
+const PASSWORD = "123456";
+const DURASI = 20*60;
+const KRIT = ["Ketepatan konsep/hitungan","Penggunaan data kasus sebagai bukti","Kedalaman analisis"];
+
+const KASUS = [
+{no:1,judul:"Krisis Cabai di Pasar Sukamaju",sub:"Permintaan, penawaran, keseimbangan pasar, elastisitas",
+teks:`<p>Di Pasar Sukamaju (pasar fiktif), cabai rawit adalah bahan wajib bagi warung makan dan rumah tangga. Dalam kondisi normal, permintaan dan penawaran cabai rawit per minggu adalah:</p>
+<p style="text-align:center"><span class="fungsi">Qd = 100 − P</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="fungsi">Qs = −20 + 2P</span></p>
+<p class="muted" style="text-align:center;font-size:14px">P dalam ribu rupiah per kg, Q dalam ton per minggu</p>
+<p>Memasuki musim hujan, banyak petani gagal panen. Akibatnya, pada setiap tingkat harga, jumlah cabai yang ditawarkan turun 30 ton, sehingga fungsi penawaran berubah menjadi <span class="fungsi"><b>Qs' = −50 + 2P</b></span>. Permintaan tetap.</p>`,
+tanya:[
+{id:"1a",t:"a. Hitung harga dan jumlah keseimbangan sebelum musim hujan.",k:"100 − P = −20 + 2P → 3P = 120 → <b>P = 40 (Rp40.000/kg), Q = 60 ton</b>."},
+{id:"1b",t:"b. Hitung keseimbangan baru setelah gagal panen. Jelaskan arah pergeseran kurva dan faktor penyebabnya.",k:"100 − P = −50 + 2P → 3P = 150 → <b>P = 50 (Rp50.000/kg), Q = 50 ton</b>. Kurva penawaran bergeser ke <b>kiri</b> karena faktor nonharga (cuaca/gagal panen) yang menurunkan produksi. Harga naik, jumlah keseimbangan turun."},
+{id:"1c",t:"c. Hitung koefisien elastisitas harga permintaan cabai dari keseimbangan awal ke keseimbangan baru, lalu tentukan jenisnya. Mengapa cabai rawit masuk akal memiliki elastisitas seperti itu?",k:"Ed = (ΔQ/ΔP) × (P₁/Q₁) = (−10/10) × (40/60) = <b>−0,67 → |Ed| &lt; 1, inelastis</b>. Cabai kebutuhan sehari-hari, substitusinya terbatas, dan porsinya kecil dari total pengeluaran. Catatan: rumus titik tengah memberi Ed ≈ −0,82, juga benar, kesimpulan sama (inelastis)."}
+]},
+{no:2,judul:"Perang Aplikasi Ojek Online di Kota Bumi Asri",sub:"Struktur pasar",
+teks:`<p>Di Kota Bumi Asri (kota fiktif), layanan ojek online dikuasai oleh beberapa platform dengan pangsa pasar berikut:</p>
+<div class="scroll"><table style="max-width:420px"><thead><tr><th>Platform</th><th style="text-align:right">Pangsa pasar</th></tr></thead><tbody>
+<tr><td>Gaspol</td><td style="text-align:right">55%</td></tr><tr><td>Melaju</td><td style="text-align:right">38%</td></tr><tr><td>3 platform kecil lainnya</td><td style="text-align:right">7%</td></tr></tbody></table></div>
+<p style="margin-top:12px">Untuk masuk ke pasar ini, platform baru membutuhkan modal besar untuk teknologi, promo, dan merekrut ribuan mitra pengemudi. Tarif dasar Gaspol dan Melaju hampir sama dan jarang berubah. Namun, keduanya rutin bersaing lewat promo, poin loyalitas, dan fitur baru. Ketika Melaju meluncurkan promo diskon 50%, Gaspol membalas dengan promo serupa dua hari kemudian.</p>
+<p>Beredar kabar Gaspol dan Melaju akan <b>merger</b> (bergabung).</p>`,
+tanya:[
+{id:"2a",t:"a. Tentukan struktur pasar ojek online di Kota Bumi Asri. Buktikan dengan minimal tiga ciri dari kasus.",k:"<b>Oligopoli</b> (mendekati duopoli): (1) dikuasai sedikit perusahaan besar, dua platform menguasai 93%; (2) hambatan masuk tinggi (modal, teknologi, jaringan mitra); (3) saling ketergantungan, Gaspol membalas promo Melaju; (4) harga kaku, persaingan nonharga."},
+{id:"2b",t:"b. Mengapa kedua platform cenderung tidak bersaing dengan menurunkan tarif dasar secara besar-besaran, tetapi memilih promo dan fitur? Jelaskan dengan konsep saling ketergantungan (interdependensi).",k:"Jika satu platform menurunkan tarif dasar, pesaing kemungkinan besar ikut, sehingga terjadi perang harga yang merugikan keduanya tanpa menambah pangsa pasar berarti. Maka keduanya memilih persaingan nonharga (promo, fitur, loyalitas) yang lebih sulit ditiru dan bisa dihentikan sewaktu-waktu."},
+{id:"2c",t:"c. Jika merger terjadi, struktur pasar akan mendekati bentuk apa? Analisis dampaknya bagi (1) konsumen, (2) mitra pengemudi, dan (3) platform kecil.",k:"Mendekati <b>monopoli</b> (±93%). (1) Konsumen: tarif berpotensi naik, promo berkurang, pilihan sedikit. (2) Mitra: posisi tawar melemah, potongan komisi bisa naik. (3) Platform kecil: makin sulit bersaing, berpotensi keluar pasar. Sisi positif yang bisa diakui: efisiensi biaya, layanan terintegrasi."}
+]}
+];
+const SEMUA_ID = KASUS.flatMap(k=>k.tanya.map(t=>t.id));
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const views=["v-id","v-intro","v-kerja","v-status","v-login","v-guru"];
+function show(id){views.forEach(v=>$("#"+v).classList.toggle("hide",v!==id));$("#timer").classList.toggle("hide",id!=="v-kerja");window.scrollTo(0,0)}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const getCap=name=>(typeof claude!=="undefined"&&claude&&claude.use)?withTimeout(claude.use(name),12000):Promise.resolve(null);
+const fmt=iso=>{try{return new Date(iso).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"tanpa-nama";
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+const st={nama:"",kelas:"",key:"",mulai:null,jawab:{}};
+const draftKey=()=>"pengayaanEko_"+st.key;
+
+/* ---------- identitas ---------- */
+$("#kelasGrid").innerHTML=KELAS.map(k=>`<label><input type="radio" name="kelas" value="${k}"><span>${k}</span></label>`).join("");
+const lastId=ls.get("pengayaanEkoId");
+if(lastId){$("#nama").value=lastId.nama||"";const r=document.querySelector(`input[name=kelas][value="${lastId.kelas}"]`);if(r)r.checked=true}
+async function entriSaya(){
+  const db=await getCap("db");if(!db)return {db:null};
+  const user=await getCap("user");const uid=user?await user.id():null;if(!uid)return {db:null};
+  const snap=await withTimeout(db.doc("pengayaan/"+uid).get(),12000);
+  const e=snap&&snap.exists?((snap.data().entri||{})[st.key]||null):null;
+  return {db,uid,entri:e,exists:!!(snap&&snap.exists)};
+}
+$("#formId").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const nama=$("#nama").value.replace(/\s+/g," ").trim();const k=document.querySelector("input[name=kelas]:checked");
+  if(nama.length<3){$("#errId").textContent="Tulis nama lengkapmu (minimal 3 huruf).";$("#nama").focus();return}
+  if(!k){$("#errId").textContent="Pilih kelasmu dulu.";return}
+  $("#errId").textContent="";st.nama=nama;st.kelas=k.value;st.key=k.value.toLowerCase()+"_"+slug(nama);
+  ls.set("pengayaanEkoId",{nama,kelas:k.value});
+  const btn=$("#btnLanjut");btn.disabled=true;btn.textContent="Memeriksa…";
+  let info={db:null};try{info=await entriSaya()}catch(err){}
+  btn.disabled=false;btn.textContent="Lanjut";
+  if(info.entri){renderStatus(info.entri);show("v-status");return}
+  const d=ls.get(draftKey());
+  $("#halo").textContent=`Halo, ${nama} (${k.value})!`;
+  if(d&&d.mulai){st.mulai=d.mulai;st.jawab=d.jawab||{};mulaiKerja();return}
+  show("v-intro");
+});
+$("#gantiId").addEventListener("click",()=>show("v-id"));
+
+/* ---------- kerja ---------- */
+let tick=null;
+$("#mulai").addEventListener("click",()=>{st.mulai=Date.now();st.jawab={};ls.set(draftKey(),{mulai:st.mulai,jawab:{}});mulaiKerja()});
+function mulaiKerja(){
+  $("#kasusWrap").innerHTML=KASUS.map(k=>`<section class="card kasus"><h2><span class="no">Kasus ${k.no}</span>${k.judul}</h2><p class="muted" style="font-size:14px">${k.sub}</p>${k.teks}
+   <h3>Pertanyaan</h3>${k.tanya.map(q=>`<div class="q"><label for="t${q.id}">${q.t}</label><textarea id="t${q.id}" data-id="${q.id}" placeholder="Tulis jawaban dan alasanmu…"></textarea><div class="hitung" id="h${q.id}">0 kata</div></div>`).join("")}</section>`).join("");
+  SEMUA_ID.forEach(id=>{const t=$("#t"+id);t.value=st.jawab[id]||"";hitung(id)});
+  $("#konfirm").style.display="none";$("#rowKirim").style.display="";$("#errKirim").textContent="";
+  show("v-kerja");clearInterval(tick);tick=setInterval(updTimer,1000);updTimer();
+}
+function hitung(id){const n=(st.jawab[id]||"").trim().split(/\s+/).filter(Boolean).length;$("#h"+id).textContent=n+" kata"}
+let simpanDraftT=null;
+$("#kasusWrap").addEventListener("input",e=>{const id=e.target.dataset.id;if(!id)return;st.jawab[id]=e.target.value;hitung(id);
+  clearTimeout(simpanDraftT);simpanDraftT=setTimeout(()=>ls.set(draftKey(),{mulai:st.mulai,jawab:st.jawab}),600)});
+function updTimer(){
+  const sisa=Math.max(0,DURASI-Math.floor((Date.now()-st.mulai)/1000));
+  const m=String(Math.floor(sisa/60)).padStart(2,"0"),s=String(sisa%60).padStart(2,"0");
+  $("#sisa").textContent=`${m}:${s}`;
+  const habis=sisa===0;$("#timer").classList.toggle("habis",habis);
+  $("#timerTeks").textContent=habis?"Waktu habis! Segera kirim jawabanmu.":"Sisa waktu";
+}
+$("#kirim").addEventListener("click",()=>{
+  const kosong=SEMUA_ID.filter(id=>!(st.jawab[id]||"").trim());
+  $("#errKirim").textContent=kosong.length?`Masih ada ${kosong.length} pertanyaan kosong (${kosong.join(", ")}). Kamu tetap boleh mengirim.`:"";
+  $("#konfirm").style.display="";$("#rowKirim").style.display="none";$("#yaKirim").focus();
+});
+$("#batalKirim").addEventListener("click",()=>{$("#konfirm").style.display="none";$("#rowKirim").style.display=""});
+$("#yaKirim").addEventListener("click",async()=>{
+  const b=$("#yaKirim");b.disabled=true;b.textContent="Mengirim…";
+  const kirim=Date.now();
+  const rec={nama:st.nama,kelas:st.kelas,jawab:Object.fromEntries(SEMUA_ID.map(id=>[id,String(st.jawab[id]||"").slice(0,5000)])),
+    mulai:new Date(st.mulai).toISOString(),kirim:new Date(kirim).toISOString(),durasiMenit:Math.max(1,Math.round((kirim-st.mulai)/60000))};
+  try{
+    const info=await entriSaya();if(!info.db)throw new Error("tidak terhubung ke penyimpanan");
+    if(info.entri&&info.entri.penilaian)throw new Error("jawabanmu sudah dinilai sebelumnya");
+    const ref=info.db.doc("pengayaan/"+info.uid);
+    try{if(info.exists)await ref.update({entri:{[st.key]:rec}});else await ref.set({entri:{[st.key]:rec}})}
+    catch(e){throw new Error(e&&e.code==="invalid_argument"?"akunmu belum punya izin mengirim":"gagal mengirim")}
+    clearInterval(tick);ls.del(draftKey());renderStatus(rec);show("v-status");
+  }catch(err){
+    b.disabled=false;b.textContent="Ya, kirim jawaban";
+    $("#errKirim").textContent="Jawaban belum terkirim ("+(err.message||"koneksi gagal")+"). Jawabanmu masih tersimpan di perangkat ini; coba lagi atau beri tahu gurumu.";
+  }
+});
+
+/* ---------- status siswa ---------- */
+function renderStatus(r){
+  const p=r.penilaian;
+  $("#v-status").innerHTML=`<h1>${p?"Nilai pengayaanmu":"Jawabanmu sudah terkirim"}</h1>
+  <section class="card">
+   <p style="font-weight:700;margin:0">${esc(r.nama)} · ${esc(r.kelas)}</p>
+   <p class="muted" style="margin:4px 0 16px">Dikirim ${esc(fmt(r.kirim))} · dikerjakan ${esc(r.durasiMenit)} menit</p>
+   ${p?`<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center"><div class="big">${esc(p.nilai)}</div><div><p style="margin:0;font-weight:700">Catatan dari guru</p><p style="margin:4px 0 0;white-space:pre-wrap" id="desk"></p></div></div>`
+   :`<p class="note ok" style="margin:0">Jazakallah khair! Gurumu akan membaca dan menilai jawabanmu. Buka halaman ini lagi dengan nama dan kelas yang sama untuk melihat nilai dan catatannya.</p>`}
+  </section>
+  <section class="card"><h2>Jawabanmu</h2>${KASUS.map(k=>`<h3>Kasus ${k.no}: ${k.judul}</h3>${k.tanya.map(q=>`<p style="margin:10px 0 0;font-weight:600">${q.t}</p><div class="jaw" data-j="${q.id}"></div>`).join("")}`).join("")}</section>
+  <div class="row"><button type="button" class="ghost" id="selesai">Kembali ke awal</button></div>`;
+  if(p)$("#desk").textContent=p.deskripsi||"";
+  document.querySelectorAll("#v-status [data-j]").forEach(el=>{el.textContent=(r.jawab||{})[el.dataset.j]||"(tidak dijawab)"});
+  $("#selesai").addEventListener("click",()=>show("v-id"));
+}
+
+/* ---------- guru ---------- */
+$("#btnGuru").addEventListener("click",()=>{clearInterval(tick);$("#pw").value="";$("#errPw").textContent="";show("v-login");$("#pw").focus()});
+$("#batalLogin").addEventListener("click",()=>show("v-id"));
+$("#formLogin").addEventListener("submit",e=>{e.preventDefault();if($("#pw").value===PASSWORD){show("v-guru");muat()}else $("#errPw").textContent="Kata sandi salah."});
+$("#keluar").addEventListener("click",()=>show("v-id"));
+$("#muatUlang").addEventListener("click",()=>muat());
+let DATA=[],kelasAktif="X1",DB=null;
+$("#chipKelas").innerHTML=KELAS.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kelasAktif}">${k}</button>`).join("");
+$("#chipKelas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kelasAktif=b.dataset.k;document.querySelectorAll("#chipKelas button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDash()});
+async function muat(){
+  $("#dashIsi").innerHTML=`<p class="note" style="margin-top:16px">Memuat data…</p>`;
+  try{
+    DB=await getCap("db");if(!DB)throw new Error("Penyimpanan tidak tersedia di tampilan ini.");
+    const snap=await withTimeout(DB.collection("pengayaan").get(),12000);if(!snap)throw new Error("Data belum bisa dijangkau. Coba Muat ulang.");
+    DATA=[];snap.docs.forEach(d=>{const en=(d.data()||{}).entri||{};Object.entries(en).forEach(([key,r])=>{if(r&&typeof r==="object")DATA.push({uid:d.id,key,r})})});
+    renderDash();
+  }catch(err){$("#dashIsi").innerHTML=`<p class="note bad" style="margin-top:16px">${esc(err.message||"Gagal memuat data.")}</p>`}
+}
+const opsiSkor=v=>[4,3,2,1,0].map(n=>`<option value="${n}" ${String(v)===String(n)?"selected":""}>${n}</option>`).join("");
+function renderDash(){
+  const rows=DATA.filter(x=>x.r.kelas===kelasAktif).sort((a,b)=>String(a.r.nama).localeCompare(String(b.r.nama),"id"));
+  const dinilai=rows.filter(x=>x.r.penilaian);
+  const avg=dinilai.length?Math.round(dinilai.reduce((s,x)=>s+(Number(x.r.penilaian.nilai)||0),0)/dinilai.length):"–";
+  const durasi=rows.length?Math.round(rows.reduce((s,x)=>s+(Number(x.r.durasiMenit)||0),0)/rows.length):"–";
+  $("#dashIsi").innerHTML=`
+  <div class="stats">
+   <div class="stat"><b>${rows.length}</b><span>siswa sudah mengirim</span></div>
+   <div class="stat"><b>${dinilai.length}</b><span>sudah dinilai</span></div>
+   <div class="stat"><b>${avg}</b><span>rata-rata nilai</span></div>
+   <div class="stat"><b>${durasi}</b><span>rata-rata menit mengerjakan</span></div>
+  </div>
+  ${rows.length?rows.map((x,i)=>{const r=x.r,p=r.penilaian||{},rb=p.rubrik||{};
+   return `<details class="siswa" data-i="${i}"><summary><b>${esc(r.nama)}</b><span class="muted" style="font-size:14px">${esc(fmt(r.kirim))} · ${esc(r.durasiMenit)} menit</span>${r.penilaian?`<span class="pill ok">Nilai ${esc(p.nilai)}</span>`:`<span class="pill mid">Belum dinilai</span>`}</summary>
+   <div class="isi">
+    ${KASUS.map(k=>`<h3>Kasus ${k.no}: ${k.judul}</h3>${k.tanya.map(q=>`<p style="margin:10px 0 0;font-weight:600">${q.t}</p><div class="jaw" data-j="${q.id}"></div><div class="kunci"><b>Kunci:</b> ${q.k}</div>`).join("")}`).join("")}
+    <h3>Rubrik (skor 0–4)</h3>
+    <div class="rub"><span class="h">Kriteria</span><span class="h">Kasus 1</span><span class="h">Kasus 2</span>
+     ${KRIT.map((c,ci)=>`<span>${c}</span><select data-r="k1_${ci}" aria-label="${c}, kasus 1"><option value="">–</option>${opsiSkor(rb["k1_"+ci])}</select><select data-r="k2_${ci}" aria-label="${c}, kasus 2"><option value="">–</option>${opsiSkor(rb["k2_"+ci])}</select>`).join("")}
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:8px" data-saran>Saran nilai dari rubrik: –</p>
+    <div class="nilai"><div><label class="f" for="n${i}" style="margin-top:0">Nilai akhir</label><input type="number" id="n${i}" min="0" max="100" inputmode="numeric" data-nilai></div>
+     <div><label class="f" for="d${i}" style="margin-top:0">Deskripsi untuk siswa</label><textarea id="d${i}" data-desk placeholder="Tulis catatan untuk siswa…"></textarea></div></div>
+    <div class="row"><button type="button" data-simpan>Simpan penilaian</button><button type="button" class="ghost" data-draf>Buat draf deskripsi dari rubrik</button><span class="muted" style="font-size:14px" data-info>${r.penilaian?"Disimpan "+esc(fmt(p.waktu)):""}</span></div>
+   </div></details>`}).join("")
+  :`<section class="card"><p class="muted" style="margin:0">Belum ada siswa kelas ${esc(kelasAktif)} yang mengirim jawaban.</p></section>`}
+  ${rows.length?`<div class="row"><button class="ghost" type="button" id="salin">Salin nilai &amp; deskripsi (untuk Excel/Sheets)</button><span id="salinInfo" class="muted" style="font-size:14px"></span></div><textarea id="csvBox" class="hide" readonly aria-label="Data untuk disalin"></textarea>`:""}`;
+  document.querySelectorAll("details.siswa").forEach(el=>{
+    const x=rows[Number(el.dataset.i)],r=x.r,p=r.penilaian||{};
+    el.querySelectorAll("[data-j]").forEach(j=>j.textContent=(r.jawab||{})[j.dataset.j]||"(tidak dijawab)");
+    el.querySelector("[data-nilai]").value=p.nilai??"";el.querySelector("[data-desk]").value=p.deskripsi||"";
+    const rubrik=()=>{const o={};el.querySelectorAll("[data-r]").forEach(s=>{if(s.value!=="")o[s.dataset.r]=Number(s.value)});return o};
+    const saran=()=>{const o=rubrik(),n=Object.keys(o).length;const t=el.querySelector("[data-saran]");
+      if(n<6){t.textContent=`Saran nilai dari rubrik: – (isi ${6-n} skor lagi)`;return null}
+      const v=Math.round(Object.values(o).reduce((a,b)=>a+b,0)/24*100);t.textContent=`Saran nilai dari rubrik: ${v} (total ${Object.values(o).reduce((a,b)=>a+b,0)}/24)`;return v};
+    saran();
+    el.querySelector(".rub").addEventListener("change",()=>{const v=saran();const ni=el.querySelector("[data-nilai]");if(v!==null&&ni.value==="")ni.value=v});
+    el.querySelector("[data-draf]").addEventListener("click",()=>{
+      const o=rubrik();if(Object.keys(o).length<6){el.querySelector("[data-info]").textContent="Isi semua skor rubrik dulu.";return}
+      const rata=KRIT.map((c,ci)=>({c:c.toLowerCase().replace("/"," dan "),v:(o["k1_"+ci]+o["k2_"+ci])/2}));
+      const kuat=rata.filter(z=>z.v>=3.5).map(z=>z.c),lemah=rata.filter(z=>z.v<=2.5).map(z=>z.c);
+      const nm=String(r.nama).split(" ")[0];const gabung=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" dan "+a[a.length-1];
+      let t=`Ananda ${nm} telah menyelesaikan pengayaan analisis kasus pasar (keseimbangan, elastisitas, dan struktur pasar).`;
+      if(kuat.length)t+=` Ananda sangat baik dalam ${gabung(kuat)}.`;
+      if(lemah.length)t+=` Ananda perlu meningkatkan ${gabung(lemah)}.`;
+      if(!kuat.length&&!lemah.length)t+=" Analisis Ananda sudah baik dan perlu terus diperdalam dengan mengaitkan data kasus pada setiap kesimpulan.";
+      el.querySelector("[data-desk]").value=t;el.querySelector("[data-info]").textContent="Draf dibuat. Silakan sunting sebelum menyimpan.";
+    });
+    el.querySelector("[data-simpan]").addEventListener("click",async ev=>{
+      const b=ev.currentTarget,info=el.querySelector("[data-info]");
+      const nilai=Number(el.querySelector("[data-nilai]").value);const desk=el.querySelector("[data-desk]").value.trim();
+      if(el.querySelector("[data-nilai]").value===""||isNaN(nilai)||nilai<0||nilai>100){info.textContent="Isi nilai 0–100.";return}
+      b.disabled=true;info.textContent="Menyimpan…";
+      const pen={nilai:Math.round(nilai),deskripsi:desk.slice(0,3000),rubrik:rubrik(),waktu:new Date().toISOString()};
+      try{await DB.doc("pengayaan/"+x.uid).update({entri:{[x.key]:{penilaian:pen}}});x.r={...r,penilaian:pen};
+        info.textContent="Tersimpan ✓";el.querySelector("summary .pill").outerHTML=`<span class="pill ok">Nilai ${esc(pen.nilai)}</span>`;}
+      catch(e){info.textContent="Gagal menyimpan. Coba lagi."}
+      b.disabled=false;
+    });
+  });
+  const btn=$("#salin");
+  if(btn)btn.addEventListener("click",async()=>{
+    const lines=[["Nama","Kelas","Nilai","Deskripsi","Dikirim","Menit"].join("\t"),...rows.map(x=>{const r=x.r,p=r.penilaian||{};return [r.nama,r.kelas,p.nilai??"Belum dinilai",p.deskripsi||"",fmt(r.kirim),r.durasiMenit].map(v=>String(v??"").replace(/[\t\n]/g," ")).join("\t")})];
+    const txt=lines.join("\n");
+    try{await navigator.clipboard.writeText(txt);$("#salinInfo").textContent="Tersalin. Tempel di Excel atau Google Sheets."}
+    catch(e){const t=$("#csvBox");t.value=txt;t.classList.remove("hide");t.select();$("#salinInfo").textContent="Salin manual dari kotak di bawah."}
+  });
+}
+}
+</script>
+</body>
+</html>
